@@ -30,6 +30,18 @@ The pipeline is a LangGraph agent with two-stage retrieval (hybrid search plus r
 
 <br>
 
+### On-Device EMG Gesture Recognition for Spinal Cord Injury Patients (Master's Thesis)
+
+EMG-based hand interfaces for people with spinal cord injury usually need an expert for sensor setup, calibration and classifier training. For my Master's thesis at FAU, I built a self-contained Android app with Unity (C#) in which users record their own training data, train a personal classifier on the phone and use it for real-time gesture recognition, with no expert or internet connection needed.
+
+The 32-channel sEMG stream (2,000 Hz) is filtered, windowed and turned into 194 features, then classified by a small neural network trained on the device in under 30 seconds. In a study with 15 participants, accuracy fell from 91.5% with 3 gestures to 54.3% with 9, mostly for finger and pinch gestures, while usability scored 83.7 on the System Usability Scale.
+
+**Tech Stack:** Unity, C#, Android, on-device MLP, signal processing, Python (statistics, UMAP)
+
+[View on GitHub](https://github.com/sweetyAT/emg-gesture-recognition-thesis)
+
+<br>
+
 ### Does an LLM Judge Treat German Answers Differently from English Ones?
 
 LLM judges are widely used to evaluate chatbots and RAG systems, but most judge validation is done in English. This pilot study shows the same human-labelled MT-Bench answer pairs to a judge in English and in German and checks whether its verdicts change.
