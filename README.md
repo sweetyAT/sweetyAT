@@ -44,7 +44,7 @@ The judge (gpt-oss-20b) agreed with human verdicts in 84.7% of cases in English 
 
 ### Deep Learning for Breast Cancer Detection (FAU MaD Lab)
 
-ResNet50 and VGG16 models trained on mammograms, reaching 90% patch-level and 72% full-image accuracy. Training on overlapping lesion patches improved whole-image AUC from 0.76 to 0.79.
+ResNet50 and VGG16 models trained on mammograms (CBIS-DDSM), reaching 77% test accuracy on 5-class patch classification. Training on overlapping lesion patches raised whole-image AUC from 0.71 to 0.76, and up to 0.78.
 
 **Tech Stack:** Python, PyTorch, ResNet50, VGG16, Medical Imaging
 
