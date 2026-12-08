@@ -42,6 +42,18 @@ The 32-channel sEMG stream (2,000 Hz) is filtered, windowed and turned into 194 
 
 <br>
 
+### Intent Classification Benchmark: German vs. English
+
+Voice and email assistants route every request to an intent, but most intent benchmarks are English-only. This benchmark measures how much accuracy a German deployment gives up, using MASSIVE (60 intents), where every test sentence exists in both languages, so the gap is measured on the same requests.
+
+I compared TF-IDF, multilingual e5 embeddings with logistic regression and kNN, a fine-tuned multilingual MiniLM, and an open LLM (gpt-oss-20b via Groq, zero- and few-shot). Every neural model lost 4 to 6 points in German (e5: 86.2% to 81.9%, LLM: 80.9% to 75.9%, McNemar p < 0.0001), while character TF-IDF barely moved (83.9% to 83.0%, not significant). Training only on English and testing on German dropped accuracy to 70.0%, and the LLM did not beat the trained e5 classifier.
+
+**Tech Stack:** Python, scikit-learn, sentence-transformers, Hugging Face Transformers, Groq API, SciPy (McNemar test), Streamlit, Pytest
+
+[View on GitHub](https://github.com/sweetyAT/intent-bench-de-en)
+
+<br>
+
 ### Does an LLM Judge Treat German Answers Differently from English Ones?
 
 LLM judges are widely used to evaluate chatbots and RAG systems, but most judge validation is done in English. This pilot study shows the same human-labelled MT-Bench answer pairs to a judge in English and in German and checks whether its verdicts change.
